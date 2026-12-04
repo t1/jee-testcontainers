@@ -2,7 +2,6 @@ package test.it;
 
 import com.github.t1.testcontainers.jee.JeeContainer;
 import jakarta.ws.rs.core.Response;
-import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.testcontainers.containers.Network;
 import org.testcontainers.junit.jupiter.Container;
@@ -18,7 +17,6 @@ import static com.github.t1.testcontainers.tools.DeployableBuilder.war;
 import static jakarta.ws.rs.core.Response.Status.OK;
 import static org.assertj.core.api.BDDAssertions.then;
 
-@Slf4j
 @WildFly
 @Testcontainers
 public class ConfigureDatasourceIT {
@@ -34,7 +32,7 @@ public class ConfigureDatasourceIT {
             .withNetworkAliases("db");
 
     @Container
-    static JeeContainer APP = JeeContainer.create("rdohna/wildfly:27.0-jdk17") // quay.io/wildfly/wildfly doesn't contain the postgres drivers
+    static JeeContainer APP = JeeContainer.create("rdohna/wildfly:41.0-jdk25") // quay.io/wildfly/wildfly doesn't contain the postgres drivers
             .withDataSource(DB)
             .withDeployment(war("ROOT")
                     .withClasses(REST.class, DAO.class, PgSettings.class)
